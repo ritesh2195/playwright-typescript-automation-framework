@@ -1,5 +1,4 @@
 import {test as baseTest, expect} from '@playwright/test'
-import { BasePage } from '../pages/BasePage'
 import {HomePage} from "../pages/HomePage"
 import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
@@ -7,19 +6,16 @@ import { AccountPage } from '../pages/AccountPage';
 import { ProductListPage } from '../pages/ProductListPage';
 import { ShoppingCartPage } from '../pages/ShoppingCartPage';
 
+type Pages = {
+    homePage: HomePage;
+    loginPage: LoginPage;
+    registerPage: RegisterPage;
+    accountPage: AccountPage;
+    productListPage: ProductListPage;
+    shoppingCartPage: ShoppingCartPage;
+};
 
-export const test = baseTest.extend<{
-    basePage: BasePage,
-    homePage: HomePage,
-    loginPage: LoginPage,
-    registerPage:RegisterPage,
-    accountPage: AccountPage,
-    productListPage: ProductListPage,
-    shoppingCartPage: ShoppingCartPage
-}>({
-    basePage: async ({page}, use)=>{
-        await use(new BasePage(page));
-    },
+export const test = baseTest.extend<Pages>({
     homePage: async ({page}, use) =>{
         await use(new HomePage(page));
     },
