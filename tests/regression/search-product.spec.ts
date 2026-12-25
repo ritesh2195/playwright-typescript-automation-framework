@@ -3,16 +3,15 @@ import {env} from '../../src/config/env'
 
 test.describe("search product test", ()=>{
     test("valid search product", async function({
-        header, 
         homePage,  
         loginPage,
         productListPage,
         shoppingCartPage
     }){
         await homePage.launchUrl();
-        await header.searchProduct('laptop');
+        await homePage.getHeaderComponent.searchProduct('laptop');
         const { title, price } = await productListPage.addProductToCart();
-        await header.clickShoppingCartLink();
+        await homePage.getHeaderComponent.clickShoppingCartLink();
         const cartPrice = Number(await shoppingCartPage.getProductTotalPrice());
         expect(price).toEqual(cartPrice)
         await shoppingCartPage.checkTermOfService();

@@ -1,7 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "../BasePage";
 
-export class Header {
+export class HeaderComponent {
 
     private readonly loginLink: Locator;
     private readonly logoutLink: Locator;

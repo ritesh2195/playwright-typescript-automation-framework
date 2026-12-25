@@ -1,7 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { SavedUserDetails } from "../../models/SavedUserDetailsModel";
 
-export class CustomerInfoSection {
+export class CustomerInfoComponent {
   private readonly genderMaleRadioButton: Locator;
   private readonly genderFemaleRadioButton: Locator;
   private readonly firstNameInput: Locator;

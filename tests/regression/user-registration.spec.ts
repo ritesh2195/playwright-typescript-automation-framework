@@ -3,7 +3,6 @@ import { createUserRegistrationData } from "../test-data/register-user.data"
 
 test.describe("User registration test", () => {
   test("User registration with user details", async function ({
-    header,
     homePage,
     loginPage,
     registerPage,
@@ -12,21 +11,21 @@ test.describe("User registration test", () => {
     const userDetails = createUserRegistrationData();
 
     await homePage.launchUrl();
-    await header.clickRegisterLink();
+    await homePage.getHeaderComponent.clickRegisterLink();
     await registerPage.registerNewUser(userDetails);
-    expect(await header.isAtLogoutLinkVisible()).toBeTruthy();
-    expect(await header.getLoggedInUserEmail()).toEqual(userDetails.email);
-    await header.navigateToAccountPage();
-    const savedUserDetails = await (await accountPage.getCustomerInfoSection()).getSavedUserDetails();
+    expect(await homePage.getHeaderComponent.isAtLogoutLinkVisible()).toBeTruthy();
+    expect(await homePage.getHeaderComponent.getLoggedInUserEmail()).toEqual(userDetails.email);
+    await homePage.getHeaderComponent.navigateToAccountPage();
+    const savedUserDetails = await (await accountPage.getCustomerInfoSection).getSavedUserDetails();
     expect(savedUserDetails).toMatchObject({
       email: userDetails.email,
       firstName: userDetails.firstName,
       lastName: userDetails.lastName,
       gender: userDetails.gender,
     });
-    await header.clickLogOutLink();
-    await header.clickLoginLink();
+    await homePage.getHeaderComponent.clickLogOutLink();
+    await homePage.getHeaderComponent.clickLoginLink();
     await loginPage.doLogin(userDetails.email, userDetails.password);
-    await header.isAtLogoutLinkVisible();
+    await homePage.getHeaderComponent.isAtLogoutLinkVisible();
   });
 });

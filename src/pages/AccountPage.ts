@@ -1,17 +1,15 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
-import { CustomerInfoSection } from "../pages/components/CustomerInfoSection";
+import { CustomerInfoComponent } from "./components/CustomerInfoComponent";
 
 export class AccountPage extends BasePage{
     
-    private readonly customerInfo: CustomerInfoSection;
     private readonly customerInfoLink: Locator;
     private readonly orderLink: Locator;
     private readonly adressesLink: Locator;
 
     constructor(page:Page){
         super(page);
-        this.customerInfo = new CustomerInfoSection(page);
         this.customerInfoLink = page.getByRole('link',{name:'Customer Info'});
         this.orderLink = page.getByRole('link',{name:'Order'});
         this.adressesLink = page.getByRole('link',{name:'Addresses'});
@@ -21,8 +19,8 @@ export class AccountPage extends BasePage{
      * Return CustomerInfoSection class object
      * @returns object of CustomerInfoSection class 
      */
-    public async getCustomerInfoSection(): Promise<CustomerInfoSection> {
-        return this.customerInfo;
+    public get getCustomerInfoSection() {
+        return new CustomerInfoComponent(this.page);;
     }
 
     /**

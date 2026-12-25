@@ -3,16 +3,16 @@ import {env} from '../../src/config/env'
 
 test.describe("Login Test", ()=>{
 
-    test("Verify login test", async function({homePage, loginPage, header}){
+    test("Verify login test", async function({homePage, loginPage}){
 
         await homePage.launchUrl();
 
-        await header.clickLoginLink();
+        await homePage.getHeaderComponent.clickLoginLink();
 
         await loginPage.doLogin(env.testUserEmail, env.testUserPassword);
 
-        expect(await header.isAtLogoutLinkVisible()).toBeTruthy()
+        expect(await homePage.getHeaderComponent.isAtLogoutLinkVisible()).toBeTruthy()
 
-        expect(await header.getLoggedInUserEmail()).toEqual(env.testUserEmail);
+        expect(await homePage.getHeaderComponent.getLoggedInUserEmail()).toEqual(env.testUserEmail);
     })
 })
