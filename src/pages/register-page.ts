@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "@pages/BasePage";
-import {RegisterUserModel} from '@models/RegisterUserModel'
+import { BasePage } from "@pages/base-page";
+import {RegisterUserModel} from '@models/register-user-model'
 
 export class RegisterPage extends BasePage{
     private readonly genderMaleRadioButton: Locator;

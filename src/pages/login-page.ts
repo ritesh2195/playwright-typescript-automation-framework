@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "@pages/BasePage";
+import { BasePage } from "@pages/base-page";
 export class LoginPage extends BasePage{
     private readonly emailInput:Locator;
     private readonly passwordInput:Locator;
@@ -14,12 +14,12 @@ export class LoginPage extends BasePage{
 
     /**
      * 
-     * @param emai - a valid email address of the user
+     * @param email - a valid email address of the user
      * @param password - valid password of the user
      * @returns A promise that resolves when the user logged in the application
      */
-    public async doLogin(emai: string, password: string){
-        await this.emailInput.fill(emai);
+    public async doLogin(email: string, password: string){
+        await this.emailInput.fill(email);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
     }

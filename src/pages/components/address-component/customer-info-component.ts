@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SavedUserDetails } from "@models/SavedUserDetailsModel";
+import { SavedUserDetailsModel } from "@models/saved-user-details-model";
 
 export class CustomerInfoComponent {
   private readonly genderMaleRadioButton: Locator;
@@ -20,7 +20,7 @@ export class CustomerInfoComponent {
    * Retrieve all saved user details
    * @returns An object containing the user details
    */
-  public async getSavedUserDetails(): Promise<SavedUserDetails> {
+  public async getSavedUserDetails(): Promise<SavedUserDetailsModel> {
     let gender: string = "";
     if (await this.genderMaleRadioButton.isChecked()) {
       gender = "Male";
@@ -28,20 +28,20 @@ export class CustomerInfoComponent {
       gender = "Female";
     }
 
-    const savedUserInfor: SavedUserDetails = {
+    const savedUserDetails: SavedUserDetailsModel = {
       gender,
       firstName: (await this.firstNameInput.getAttribute("value")) ?? "",
       lastName: (await this.lastNameInput.getAttribute("value")) ?? "",
       email: (await this.emailInput.getAttribute("value")) ?? "",
     };
 
-    savedUserInfor["firstName"] =
+    savedUserDetails["firstName"] =
       (await this.firstNameInput.getAttribute("value")) ?? "";
-    savedUserInfor["lastName"] =
+    savedUserDetails["lastName"] =
       (await this.lastNameInput.getAttribute("value")) ?? "";
-    savedUserInfor["email"] =
+    savedUserDetails["email"] =
       (await this.emailInput.getAttribute("value")) ?? "";
 
-    return savedUserInfor;
+    return savedUserDetails;
   }
 }

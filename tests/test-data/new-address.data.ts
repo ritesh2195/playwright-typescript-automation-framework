@@ -1,4 +1,4 @@
-import { NewAddressModel } from "@models/NewAddressModel";
+import { NewAddressModel } from "@models/new-address-model";
 import {faker} from '@faker-js/faker'
 
 export function createNewAddressData(): NewAddressModel{

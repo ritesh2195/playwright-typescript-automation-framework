@@ -28,7 +28,7 @@ export class HeaderComponent {
     /**
      * Click on the Log out link
      */
-    public async clickLogOutLink(){
+    public async clickLogoutLink(){
         await this.logoutLink.click();
     }
 
@@ -43,7 +43,7 @@ export class HeaderComponent {
      * Verify logout link is visible
      * @returns True if logout link is visible otherwise false
      */
-    public async isAtLogoutLinkVisible(): Promise<boolean>{
+    public async isLogoutLinkVisible(): Promise<boolean>{
         return await this.logoutLink.isVisible()
     }
 

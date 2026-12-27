@@ -13,19 +13,19 @@ test.describe("User registration test", () => {
     await homePage.launchUrl();
     await homePage.getHeaderComponent.clickRegisterLink();
     await registerPage.registerNewUser(userDetails);
-    expect(await homePage.getHeaderComponent.isAtLogoutLinkVisible()).toBeTruthy();
+    expect(await homePage.getHeaderComponent.isLogoutLinkVisible()).toBeTruthy();
     expect(await homePage.getHeaderComponent.getLoggedInUserEmail()).toEqual(userDetails.email);
     await homePage.getHeaderComponent.navigateToAccountPage();
-    const savedUserDetails = await (accountPage.getCustomerInfoComponent).getSavedUserDetails();
+    const savedUserDetails = await accountPage.customerInfoComponent.getSavedUserDetails();
     expect(savedUserDetails).toMatchObject({
       email: userDetails.email,
       firstName: userDetails.firstName,
       lastName: userDetails.lastName,
       gender: userDetails.gender,
     });
-    await homePage.getHeaderComponent.clickLogOutLink();
+    await homePage.getHeaderComponent.clickLogoutLink();
     await homePage.getHeaderComponent.clickLoginLink();
     await loginPage.doLogin(userDetails.email, userDetails.password);
-    await homePage.getHeaderComponent.isAtLogoutLinkVisible();
+    await homePage.getHeaderComponent.isLogoutLinkVisible();
   });
 });

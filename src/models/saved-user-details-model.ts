@@ -1,4 +1,4 @@
-export interface SavedUserDetails{
+export interface SavedUserDetailsModel{
     gender: string,
     firstName: string,
     lastName: string,

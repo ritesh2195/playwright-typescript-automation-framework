@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
-import { HeaderComponent } from "@pages/components/HeaderComponent";
-import { BasePage } from "@pages/BasePage";
+import { HeaderComponent } from "@pages/components/header-component";
+import { BasePage } from "@pages/base-page";
 
 export class HomePage extends BasePage {
 

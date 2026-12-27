@@ -1,10 +1,10 @@
 import {test as baseTest, expect} from '@playwright/test'
-import {HomePage} from "@pages/HomePage"
-import { LoginPage } from '@pages/LoginPage';
-import { RegisterPage } from '@pages/RegisterPage';
-import { AccountPage } from '@pages/AccountPage';
-import { ProductListPage } from '@pages/ProductListPage';
-import { ShoppingCartPage } from '@pages/ShoppingCartPage';
+import {HomePage} from "@pages/home-page"
+import { LoginPage } from '@pages/login-page';
+import { RegisterPage } from '@pages/register-page';
+import { AccountPage } from '@pages/account-page';
+import { ProductListPage } from '@pages/product-list-page';
+import { ShoppingCartPage } from '@pages/shopping-cart-page';
 
 type Pages = {
     homePage: HomePage;

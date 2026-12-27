@@ -1,7 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "@src/pages/BasePage";
-
-export class AddressComponent{
+export class AddressesComponent{
 
     private readonly addNewButton:Locator;
     private readonly firstNameInput:Locator;

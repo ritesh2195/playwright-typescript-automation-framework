@@ -1,16 +1,16 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "@pages/BasePage";
+import { BasePage } from "@pages/base-page";
 
 export class ShoppingCartPage extends BasePage{
     private readonly totalPrice;
     private readonly productName;
-    private readonly termOfServiceCheckBox: Locator;
+    private readonly termOfServiceCheckbox: Locator;
     private readonly checkoutButton: Locator;
     constructor(page:Page){
         super(page);
         this.productName = page.locator("//a[@class='product-name']");
         this.totalPrice = page.locator("//span[@class='product-price order-total']//strong");
-        this.termOfServiceCheckBox = page.locator('#termsofservice');
+        this.termOfServiceCheckbox = page.locator('#termsofservice');
         this.checkoutButton = page.getByRole('button',{name:'Checkout'});
     }
 
@@ -34,7 +34,7 @@ export class ShoppingCartPage extends BasePage{
      * Check the term of service
      */
     public async checkTermOfService(){
-        await this.termOfServiceCheckBox.check();
+        await this.termOfServiceCheckbox.check();
     }
 
     /**

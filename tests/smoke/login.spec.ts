@@ -11,7 +11,7 @@ test.describe("Login Test", ()=>{
 
         await loginPage.doLogin(env.testUserEmail, env.testUserPassword);
 
-        expect(await homePage.getHeaderComponent.isAtLogoutLinkVisible()).toBeTruthy()
+        expect(await homePage.getHeaderComponent.isLogoutLinkVisible()).toBeTruthy()
 
         expect(await homePage.getHeaderComponent.getLoggedInUserEmail()).toEqual(env.testUserEmail);
     })
