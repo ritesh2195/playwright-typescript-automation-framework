@@ -16,7 +16,7 @@ test.describe("User registration test", () => {
     expect(await homePage.getHeaderComponent.isAtLogoutLinkVisible()).toBeTruthy();
     expect(await homePage.getHeaderComponent.getLoggedInUserEmail()).toEqual(userDetails.email);
     await homePage.getHeaderComponent.navigateToAccountPage();
-    const savedUserDetails = await (await accountPage.getCustomerInfoSection).getSavedUserDetails();
+    const savedUserDetails = await (accountPage.getCustomerInfoComponent).getSavedUserDetails();
     expect(savedUserDetails).toMatchObject({
       email: userDetails.email,
       firstName: userDetails.firstName,

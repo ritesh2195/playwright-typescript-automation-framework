@@ -1,6 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "@pages/BasePage";
 import { CustomerInfoComponent } from "@pages/components/CustomerInfoComponent";
+import { AddressComponent } from "@pages/components/AccountPageComponent/AddressesComponent";
 
 export class AccountPage extends BasePage{
     
@@ -19,8 +20,16 @@ export class AccountPage extends BasePage{
      * Return CustomerInfoSection class object
      * @returns object of CustomerInfoSection class 
      */
-    public get getCustomerInfoSection() {
+    public get getCustomerInfoComponent() {
         return new CustomerInfoComponent(this.page);;
+    }
+
+    /**
+     * Return Addresses component class object
+     * @returns object of AddressesComponent class 
+     */
+    public get getAddressesComponent(){
+        return new AddressComponent(this.page);
     }
 
     /**

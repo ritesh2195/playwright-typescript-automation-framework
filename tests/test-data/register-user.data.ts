@@ -1,5 +1,5 @@
 import {faker} from '@faker-js/faker'
-import { RegisterUserModel } from '../models/RegisterUserModel'
+import { RegisterUserModel } from '@models/RegisterUserModel'
 
 export function createUserRegistrationData(): RegisterUserModel{
     const firstName = faker.person.firstName('male');
