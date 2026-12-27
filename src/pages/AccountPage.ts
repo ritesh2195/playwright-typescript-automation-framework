@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "./BasePage";
-import { CustomerInfoComponent } from "./components/CustomerInfoComponent";
+import { BasePage } from "@pages/BasePage";
+import { CustomerInfoComponent } from "@pages/components/CustomerInfoComponent";
 
 export class AccountPage extends BasePage{
     

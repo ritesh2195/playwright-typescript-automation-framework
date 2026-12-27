@@ -1,4 +1,4 @@
-import { test, expect } from "../../src/fixtures/base-fixture";
+import { test, expect } from "@fixtures/base-fixture";
 import { createUserRegistrationData } from "../test-data/register-user.data"
 
 test.describe("User registration test", () => {

@@ -1,5 +1,5 @@
-import {test, expect} from "../../src/fixtures/base-fixture";
-import {env} from '../../src/config/env'
+import {test, expect} from "@fixtures/base-fixture";
+import {env} from "@env";
 
 test.describe("Login Test", ()=>{
 

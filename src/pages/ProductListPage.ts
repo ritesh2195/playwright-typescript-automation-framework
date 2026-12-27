@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
-import { BasePage } from "./BasePage";
-import { ProductDetailsModel } from "../models/ProductDetailsModel";
+import { BasePage } from "@pages/BasePage";
+import { ProductDetailsModel } from "@models/ProductDetailsModel";
 
 export class ProductListPage extends BasePage{
 

@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { SavedUserDetails } from "../../models/SavedUserDetailsModel";
+import { SavedUserDetails } from "@models/SavedUserDetailsModel";
 
 export class CustomerInfoComponent {
   private readonly genderMaleRadioButton: Locator;

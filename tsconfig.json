@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@src/*": ["./src/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@models/*": ["./src/models/*"],
+      "@env": ["./src/config/env"],
+      "@fixtures/*": ["./src/fixtures/*"]
+    }
+  }
+}
